@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+    <h1>💰 Expense Tracker</h1>
+
+    <h2>Total: ₹{{ total }}</h2>
+
+    <a href="/add"><button class="add-btn">➕ Add Expense</button></a>
+
+    <hr>
+
+    <!-- FILTER -->
+    <form action="/filter" method="POST" class="filter-box">
+        <input type="text" name="category" placeholder="Search category...">
+        <button type="submit">Filter</button>
+    </form>
+
+    {% if expenses|length == 0 %}
+        <p style="color:white;">No expenses yet. Add one 🚀</p>
+    {% endif %}
+
+    <!-- 🔥 NEW SUMMARY SECTION (HALF-HALF) -->
+    <div class="summary-box">
+
+        <!-- LEFT: CATEGORY SUMMARY -->
+        <div class="left-summary">
+            <h3>📊 Category Summary</h3>
+
+            {% if summary %}
+                {% for key, value in summary.items() %}
+                    <p>{{ key }} : ₹{{ value }}</p>
+                {% endfor %}
+            {% else %}
+                <p>No data yet</p>
+            {% endif %}
+        </div>
+
+        <!-- RIGHT: TOTAL -->
+        <div class="right-summary">
+            <h3>💰 Total</h3>
+            <h2>₹{{ total }}</h2>
+        </div>
+
+    </div>
+
+    <!-- EXPENSE LIST -->
+    <div class="expense-grid">
+        {% for e in expenses %}
+        <div class="expense-card">
+            <h3>₹{{ e.amount }}</h3>
+            <p>{{ e.category }}</p>
+            <small>{{ e.note }} | {{ e.date }}</small>
+
+            <div class="actions">
+                <a href="/edit/{{ loop.index0 }}"><button class="edit">Edit</button></a>
+                <a href="/delete/{{ loop.index0 }}"><button class="delete">Delete</button></a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+</body>
+</html>

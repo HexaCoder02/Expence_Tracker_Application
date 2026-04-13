@@ -1,0 +1,253 @@
+/* ===== GLOBAL ===== */
+body {
+    margin: 0;
+    font-family: 'Times New Roman', Times, serif;
+    height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ===== BACKGROUND IMAGE WITH BLUR ===== */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: url("/static/Background.jpg") no-repeat center center/cover;
+
+    filter: blur(10px);
+    z-index: -1;
+}
+
+/* ===== MAIN CONTAINER (GLASS EFFECT) ===== */
+.container {
+    width: 85%;
+    margin: auto;
+    padding: 20px;
+    margin-top: 30px;
+
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+
+    border-radius: 20px;
+}
+
+/* ===== HEADINGS ===== */
+h1 {
+    text-align: center;
+    color: white;
+}
+
+h2, h3, p {
+    color: white;
+}
+
+/* ===== DASHBOARD ===== */
+.dashboard {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.card {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    color: white;
+}
+
+/* ===== BUTTONS ===== */
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+.add-btn {
+    background: #00c9a7;
+    color: white;
+}
+
+.delete {
+    background: #ff4d4d;
+    color: white;
+}
+
+.edit {
+    background: #ffaa00;
+    color: white;
+}
+
+/* ===== FILTER BOX ===== */
+.filter-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    width: 200px;
+}
+
+/* ===== EXPENSE GRID ===== */
+.expense-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* ===== EXPENSE CARD ===== */
+.expense-card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.expense-card:hover {
+    transform: scale(1.03);
+}
+
+.actions {
+    margin-top: 10px;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty {
+    text-align: center;
+    color: white;
+    margin-top: 20px;
+}
+/* ===== CENTER ALIGN PAGE ===== */
+.center-box {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== FORM CARD ===== */
+.form-card {
+    width: 320px;
+    padding: 30px;
+
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+
+    box-shadow: 0px 8px 30px rgba(0,0,0,0.3);
+}
+
+/* ===== INPUT FIELDS ===== */
+.form-card input {
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+
+    border: none;
+    border-radius: 10px;
+
+    outline: none;
+}
+
+/* ===== BUTTON ===== */
+.form-card button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* ===== BACK LINK ===== */
+.back-link {
+    display: block;
+    margin-top: 15px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+.form-card input:focus {
+    box-shadow: 0 0 5px #00c9a7;
+}
+/* ===== SUMMARY BOX (HALF-HALF) ===== */
+.summary-box {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-top: 30px;
+}
+
+/* LEFT SIDE */
+.left-summary {
+    flex: 1;
+
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+
+    padding: 20px;
+    border-radius: 15px;
+
+    color: white;
+}
+
+/* RIGHT SIDE */
+.right-summary {
+    flex: 1;
+
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+
+    padding: 20px;
+    border-radius: 15px;
+
+    text-align: center;
+    color: white;
+}
+
+/* CATEGORY TEXT */
+.left-summary p {
+    margin: 5px 0;
+}
+
+/* TOTAL BIG TEXT */
+.right-summary h2 {
+    font-size: 32px;
+    margin-top: 10px;
+}
+select {
+    width: 340px;
+    margin: 10px 0;
+    padding: 12px;
+
+    border-radius: 10px;
+    border: none;
+
+    outline: none;
+    font-size: 14px;
+}

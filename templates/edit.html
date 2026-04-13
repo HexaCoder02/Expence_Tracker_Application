@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Expense</title>
+</head>
+<body>
+
+<h1>Edit Expense</h1>
+
+<form method="POST">
+    Amount: <input type="number" name="amount" value="{{ expense.amount }}"><br>
+    Category: <input type="text" name="category" value="{{ expense.category }}"><br>
+    Note: <input type="text" name="note" value="{{ expense.note }}"><br>
+
+    <button type="submit">Update</button>
+</form>
+<select name="category">
+    
+</select>
+</body>
+</html>
